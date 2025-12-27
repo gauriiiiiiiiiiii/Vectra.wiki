@@ -57,7 +57,7 @@ Vectra/
 
 ---
 
-###🧠 BIG-PICTURE ARCHITECTURE  
+### 🧠 BIG-PICTURE ARCHITECTURE  
 Before diving into files, understand this:  
 This project is divided into 6 logical layers
 
@@ -86,30 +86,30 @@ This is excellent modular design in C.
 
 ---
 
-1️⃣ .vscode/ — DEVELOPMENT & BUILD CONFIGURATION  
-⚠️ Not part of the running application  
-Purpose  
-Provides a controlled development environment in VS Code.
+### 1️⃣ .vscode/ — DEVELOPMENT & BUILD CONFIGURATION  
 
-📄 c\_cpp\_properties.json  
+Not part of the running application  
+Purpose - Provides a controlled development environment in VS Code.
+
+**📄 c\_cpp\_properties.json**  
+
 What it contains
-
 * Compiler path  
 * Include directories  
 * GTK header locations
 
 What it adds  
-✔ Enables:
 
+✔ Enables:
 * IntelliSense  
 * Error highlighting  
 * Autocomplete for GTK & project headers
 
 Without this file, coding would be painful.
 
-📄 tasks.json  
-What it contains
+**📄 tasks.json**
 
+What it contains
 * Build commands  
 * GCC compilation flags  
 * GTK linking instructions
@@ -118,13 +118,12 @@ What it adds
 ✔ One-click Build & Run
 
 Ensures:
-
 * All .h files are linked  
 * GTK libraries are properly included
 
-📄 settings.json  
-What it contains
+**📄 settings.json**
 
+What it contains
 * Editor preferences  
 * Warning levels  
 * Formatting rules
@@ -132,20 +131,20 @@ What it contains
 What it adds  
 ✔ Consistent coding style  
 ✔ Fewer syntax mistakes  
+
 ---
 
-2️⃣ headers/ — CORE APPLICATION LOGIC  
+### 2️⃣ headers/ — CORE APPLICATION LOGIC  
 🧠 This is the backbone of the entire project  
 All functionality is broken into small, focused modules.
 
----
 
-2️⃣A️. headers/buttons/ — TOOLBAR FUNCTIONALITY  
-Handles user actions via buttons.
+### 2️⃣A️. headers/buttons/ — TOOLBAR FUNCTIONALITY  
+Handles user actions via buttons
 
-📄 buttons.h  
+**📄 buttons.h**
+
 Responsibility
-
 * Declares all button widgets  
 * Connects signals to callbacks
 
@@ -153,9 +152,9 @@ Adds to project
 ✔ Central button controller  
 ✔ Keeps main.c clean
 
-📄 chooseColour.h  
-Responsibility
+**📄 chooseColour.h**  
 
+Responsibility
 * Opens GTK color chooser  
 * Stores selected color globally
 
