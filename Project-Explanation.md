@@ -1,6 +1,6 @@
----
 
-📁 COMPLETE PROJECT STRUCTURE   
+### 📁 COMPLETE PROJECT STRUCTURE  
+ 
 Vectra/  
 │  
 ├── .vscode/  
@@ -57,7 +57,7 @@ Vectra/
 
 ---
 
-🧠 BIG-PICTURE ARCHITECTURE  
+###🧠 BIG-PICTURE ARCHITECTURE  
 Before diving into files, understand this:  
 This project is divided into 6 logical layers
 
@@ -71,7 +71,9 @@ This project is divided into 6 logical layers
 Each folder maps to one responsibility.  
 This is excellent modular design in C.
 
-| Layer | Purpose |
+---
+
+| **Layer** | **Purpose** |
 | :---- | :---- |
 | .vscode | Build & dev support |
 | main.c | Entry point |
