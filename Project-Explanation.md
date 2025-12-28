@@ -89,7 +89,7 @@ This is excellent modular design in C.
 ### 1️⃣ .vscode/ — DEVELOPMENT & BUILD CONFIGURATION  
 
 Not part of the running application  
-Purpose - Provides a controlled development environment in VS Code.
+Purpose - Provides a controlled development environment in VS Code
 
 **📄 c\_cpp\_properties.json**  
 
@@ -99,8 +99,7 @@ What it contains
 * GTK header locations
 
 What it adds  
-
-✔ Enables:
+Enables:
 * IntelliSense  
 * Error highlighting  
 * Autocomplete for GTK & project headers
@@ -162,9 +161,9 @@ Adds to project
 ✔ Color customization  
 ✔ Dynamic drawing colors
 
-📄 linewidth.h  
-Responsibility
+**📄 linewidth.h**  
 
+Responsibility
 * Adjusts line thickness  
 * Updates global line width variable
 
@@ -172,9 +171,9 @@ Adds to project
 ✔ Stroke customization  
 ✔ Precision drawing
 
-📄 draw.h  
-Responsibility
+**📄 draw.h**  
 
+Responsibility
 * Enables drawing mode  
 * Handles mouse press / drag / release
 
@@ -182,27 +181,27 @@ Adds to project
 ✔ Core drawing interaction  
 ✔ Links canvas with user input
 
-📄 undo.h  
-Responsibility
+**📄 undo.h**  
 
+Responsibility
 * Pops last drawn shape from history
 
 Adds to project  
 ✔ Undo functionality  
 ✔ Non-destructive editing
 
-📄 redo.h  
-Responsibility
+**📄 redo.h**  
 
+Responsibility
 * Restores last undone shape
 
 Adds to project  
 ✔ Redo functionality  
 ✔ Workflow efficiency
 
-📄 clear.h  
-Responsibility
+**📄 clear.h**  
 
+Responsibility
 * Clears all shapes  
 * Resets canvas state
 
@@ -211,12 +210,13 @@ Adds to project
 
 ---
 
-2️⃣B️. headers/canvas/ — DRAWING ENGINE  
-🧠 Most important folder logically
+### 2️⃣B️. headers/canvas/ — DRAWING ENGINE  
+Most important folder logically
 
-📄 shapeStructure.h  
+**📄 shapeStructure.h**  
+
 Responsibility  
-Defines how shapes are stored.
+Defines how shapes are stored
 
 Example:  
 typedef struct {  
@@ -231,9 +231,9 @@ Adds to project
 ✔ Enables undo/redo  
 ✔ Enables redraw on expose events
 
-📄 shapes.h  
-Responsibility
+**📄 shapes.h**  
 
+Responsibility
 * Drawing functions per shape  
 * Uses Cairo / GTK drawing APIs
 
@@ -241,9 +241,9 @@ Adds to project
 ✔ Shape rendering logic  
 ✔ Separation of data & drawing
 
-📄 canva.h  
-Responsibility
+**📄 canva.h**  
 
+Responsibility
 * Creates GTK drawing area  
 * Handles redraw events  
 * Converts mouse coords to canvas coords
@@ -254,11 +254,11 @@ Adds to project
 
 ---
 
-2️⃣C️. headers/CSS/ — UI STYLING
+### 2️⃣C️. headers/CSS/ — UI STYLING
 
-📄 styles.css  
+**📄 styles.css**  
+
 Responsibility
-
 * GTK CSS rules  
 * Colors, padding, fonts
 
@@ -267,21 +267,22 @@ Adds to project
 ✔ Visual clarity  
 ✔ Better UX
 
-📄 load.h  
-Responsibility
+**📄 load.h**  
 
+Responsibility
 * Loads CSS at startup
 
 Adds to project  
 ✔ Applies styles automatically  
 ✔ Keeps styling separate from logic  
+
 ---
 
-2️⃣D️. headers/headings/
+### 2️⃣D️. headers/headings/
 
-📄 titlebar.h  
+**📄 titlebar.h**  
+
 Responsibility
-
 * Custom title bar  
 * App name, icon
 
@@ -291,11 +292,11 @@ Adds to project
 
 ---
 
-2️⃣E️. headers/main/ — WINDOW & HELP
+### 2️⃣E️. headers/main/ — WINDOW & HELP
 
-📄 window.h  
+**📄 window.h**  
+
 Responsibility
-
 * Creates main GTK window  
 * Packs:  
   * Canvas  
@@ -306,21 +307,22 @@ Adds to project
 ✔ Central layout manager  
 ✔ Entry point after main.c
 
-📄 userManual.h  
-Responsibility
+**📄 userManual.h**  
 
+Responsibility
 * Displays instructions dialog
 
 Adds to project  
 ✔ User guidance  
 ✔ Self-documenting app  
+
 ---
 
-2️⃣F️. headers/sidebar/ — INPUT & SELECTION
+### 2️⃣F️. headers/sidebar/ — INPUT & SELECTION
 
-📄 sidebar.h  
+**📄 sidebar.h**  
+
 Responsibility
-
 * Sidebar container  
 * Layout management
 
@@ -328,18 +330,18 @@ Adds to project
 ✔ Structured UI  
 ✔ Clear separation of controls
 
-📄 figureSelect.h  
-Responsibility
+**📄 figureSelect.h**  
 
+Responsibility
 * Shape selection dropdown / buttons
 
 Adds to project  
 ✔ Multiple shape support  
 ✔ Extensibility
 
-📄 entryBox.h  
-Responsibility
+**📄 entryBox.h**  
 
+Responsibility
 * Numeric inputs  
 * Coordinates / dimensions
 
@@ -349,9 +351,9 @@ Adds to project
 
 ---
 
-2️⃣G️. globals.h — SHARED STATE  
-Responsibility
+### 2️⃣G️. globals.h — SHARED STATE  
 
+Responsibility
 * Stores:  
   * Current shape  
   * Color  
@@ -364,10 +366,9 @@ Adds to project
 
 ---
 
-3️⃣ main.c — APPLICATION ENTRY POINT
+### 3️⃣ main.c — APPLICATION ENTRY POINT
 
 The project is modular:
-
 * UI logic → in headers  
 * Canvas logic → in headers  
 * Buttons → in headers  
@@ -376,7 +377,6 @@ The project is modular:
 So main.c does NOT contain heavy logic.  
 Instead, it acts as:  The Orchestrator / Conductor  
 It:
-
 * Initializes GTK  
 * Loads CSS  
 * Creates the main window  
@@ -388,21 +388,19 @@ Adds to project
 
 ---
 
-4️⃣ RESOURCES & ASSETS  
-Resources & assets are non-code files that improve:
+### 4️⃣ RESOURCES & ASSETS  
 
+Resources & assets are non-code files that improve:
 * Branding  
 * UI appearance  
 * Windows integration
-
 They do not contain C logic, but they are essential for a polished desktop application.
 
-📁 icons/  
-📄 logo.png  
+**📁 icons/**  
+**📄 logo.png**
 ✔ Used in UI and README
 
 What this file is
-
 * A PNG image asset  
 * Used inside the application UI  
 * Also used in documentation (README, screenshots)
@@ -410,37 +408,32 @@ What this file is
 Where it is used
 
 1. GTK UI
-
    * Shown in title bar  
    * Used in header / about dialog
 
 2. README.md
-
    * Visual branding for GitHub
 
 What it adds to the project  
 ✔ Visual identity  
- ✔ Professional look  
- ✔ User recognition  
-Without this:
+✔ Professional look  
+✔ User recognition  
 
+Without this:
 * App looks generic  
 * No branding
 
-📄 logo.ico  
+**📄 logo.ico**  
 ✔ Windows executable icon
 
 What this file is
-
 * Windows icon file
-
 * .ico format supports:  
   * Multiple resolutions  
   * Taskbar icon  
   * File explorer icon
 
 Where it is used
-
 * Windows .exe file  
 * Taskbar  
 * Start menu  
@@ -449,11 +442,10 @@ Where it is used
 ⚠️ GTK cannot directly use .ico  
  → This file is used by Windows, not GTK
 
-📄 resources.rc  
+**📄 resources.rc**  
 ✔ Windows resource script
 
 What this file is
-
 * Windows Resource Script  
 * Written in a special .rc format  
 * Used only on Windows
@@ -462,31 +454,31 @@ This file tells Windows: “Attach these resources to my executable.”
 
 What resources.rc adds to the project  
 ✔ Assigns icon to .exe  
- ✔ Makes app recognizable in taskbar  
- ✔ Professional Windows behavior  
-Without this:
+✔ Makes app recognizable in taskbar  
+✔ Professional Windows behavior  
 
+Without this:
 * .exe shows default Windows icon  
 * Looks unfinished
 
-📄 resources.o  
+**📄 resources.o**  
 ✔ Compiled resource file
 
 What this file is
-
 * Compiled binary resource file  
 * Generated from resources.rc
 
 You do not write this manually.  
+
 How it is created  
 windres resources.rc resources.o
-
 * windres \= Windows resource compiler  
 * Converts .rc → .o (object file)
 
 Why this file exists  
 C compilers cannot directly link .rc files.  
 So: resources.rc → resources.o → linked into main.exe  
+
 Where it is used  
 In your build command (from tasks.json):  
 gcc main.c resources.o \-o main.exe  
@@ -494,14 +486,14 @@ This step:  Embeds icon into executable
 
 ---
 
-5️⃣ OUTPUT FILES
+### 5️⃣ OUTPUT FILES
 
-📄 main.exe  
+**📄 main.exe**  
 ✔ Final Windows application
 
 ---
 
-6️⃣ README.md  
+**6️⃣ README.md**  
 Responsibility
 
 * Project documentation  
